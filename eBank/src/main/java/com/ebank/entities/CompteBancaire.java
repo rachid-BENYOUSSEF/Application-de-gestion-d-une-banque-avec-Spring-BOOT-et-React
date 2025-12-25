@@ -18,15 +18,18 @@ public class CompteBancaire {
     private Long id;
 
     @Column(unique = true, nullable = false, length = 24)
-    private String rib;  // RG_9 : RIB valide (24 chiffres)
+    // RG_9 : RIB valide (24 chiffres)
+    private String rib;
 
     @ManyToOne
     @JoinColumn(name = "client_id", nullable = false)
-    private Client client;  // RG_8 : Client doit exister
+    // RG_8 : Client doit exister
+    private Client client;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private StatutCompte statut = StatutCompte.OUVERT;  // RG_10 : Créé avec statut "Ouvert"
+    // RG_10 : Créé avec statut "Ouvert"
+    private StatutCompte statut = StatutCompte.OUVERT;
 
     @Column(nullable = false)
     private BigDecimal solde = BigDecimal.ZERO;
